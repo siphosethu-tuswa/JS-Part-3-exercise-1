@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Magical Spell Generator</title>
+  <style>
+    #spellArea { min-height: 60px; padding: 20px; margin: 20px 0; font-size: 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <h1>Welcome to the Magical Spell Generator!</h1>
+
+  <div id="spellArea"></div>
+
+  <button id="generateButton">Generate Spell</button>
+  <button id="resetButton">Reset</button>
+
+  <ul id="ingredientsList">
+    <li>Dragon Scale</li>
+    <li>Phoenix Feather</li>
+    <li>Unicorn Horn</li>
+  </ul>
+
+  <script>
+    // Grab the elements
+    const spellArea = document.getElementById("spellArea");
+    const generateButton = document.getElementById("generateButton");
+    const resetButton = document.getElementById("resetButton");
+    const ingredients = document.querySelectorAll("#ingredientsList li");
+
+    let timer = null;   // remembers the countdown so we can stop it
+
+    // A random colour for the background
+    function randomColor() {
+      const r = Math.floor(Math.random() * 256);
+      const g = Math.floor(Math.random() * 256);
+      const b = Math.floor(Math.random() * 256);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    // Generate a spell: countdown 3, 2, 1, then show the ingredient
+    function generateSpell() {
+      clearInterval(timer);
+      let count = 3;
+      spellArea.textContent = count;
+
+      timer = setInterval(() => {
+        count--;
+        if (count > 0) {
+          spellArea.textContent = count;
+        } else {
+          clearInterval(timer);
+
+          const randomIndex = Math.floor(Math.random() * ingredients.length);
+          spellArea.textContent = ingredients[randomIndex].textContent;
+          spellArea.style.backgroundColor = randomColor();
+        }
+      }, 1000);
+    }
+
+    // Reset: clear the text and the colour
+    function resetSpell() {
+      clearInterval(timer);
+      spellArea.textContent = "";
+      spellArea.style.backgroundColor = "";
+    }
+
+    // Listen for clicks
+    generateButton.addEventListener("click", generateSpell);
+    resetButton.addEventListener("click", resetSpell);
+  </script>
+</body>
+</html>
